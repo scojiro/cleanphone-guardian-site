@@ -89,7 +89,7 @@ footer{margin-top:3rem;padding-top:1.1rem;border-top:1px solid var(--borde);colo
 
 <div class="ficha">
 <p><strong>Vigente desde:</strong> 16 de octubre de 2026</p>
-<p><strong>Actualizada:</strong> 25 de octubre de 2026 — se declara el servicio de accesibilidad opcional («guardia de Ajustes»).</p>
+<p><strong>Actualizado:</strong> 2026-12-20 — se añaden la resolución previa del nombre del resolutor (bootstrap DNS), la retención de los proveedores de DNS, el público objetivo 18+ y la declaración de Seguridad de los datos de Google Play.</p>
 <p><strong>Responsable:</strong> scojiro_dev (desarrollador independiente)</p>
 <p><strong>Contacto de privacidad:</strong> <a href="mailto:scojiro+cleanphone@gmail.com">scojiro+cleanphone@gmail.com</a></p>
 </div>
@@ -120,27 +120,48 @@ propio, ni cuenta, ni analítica, ni publicidad, ni informes de errores de terce
 contenido, la aplicación necesita preguntar a un servidor de DNS qué dirección corresponde a cada
 nombre que el teléfono consulta. Esas preguntas van a empresas externas de filtrado, descritas en
 el <strong>apartado 3</strong>.</p>
-<p><strong>No hay historial de consultas.</strong> La aplicación <strong>no guarda qué páginas se
-han abierto</strong> ni registra la actividad de nadie. Solo anota el funcionamiento de la propia
-protección: cuántos bloqueos hubo y por qué motivo, sin el contenido de las consultas.</p>
-<p><strong>No hay ninguna otra conexión a Internet.</strong> La aplicación no se conecta a ningún
-servicio propio ni de terceros para enviar información.</p>
+<p><strong>La aplicación no guarda el historial de consultas.</strong> <strong>No almacena qué
+páginas se han abierto</strong> ni registra la actividad de nadie. Solo anota el funcionamiento de
+la propia protección: cuántos bloqueos hubo y por qué motivo, sin el contenido de las consultas.
+Las consultas sí salen del teléfono hacia el proveedor de DNS del apartado 3; por eso Google Play
+las declara como «historial de navegación web» recogido y compartido (apartado 13).</p>
+<p><strong>No hay ninguna otra conexión a Internet con fines de analítica, publicidad o
+telemetría.</strong> Además de las consultas DNS descritas en el apartado 3 —incluida la
+resolución previa del nombre del proveedor—, la aplicación no se conecta a ningún servicio propio
+ni de terceros para enviar información.</p>
 
 <h2 id="proveedores">3. Proveedores de DNS</h2>
 <p>La aplicación no incluye un servidor de nombres de dominio propio. Consulta a <strong>proveedores
-públicos de DNS con filtrado</strong>, que varían según el nivel de filtrado elegido. Los
-proveedores que se pueden usar son:</p>
+públicos de DNS con filtrado</strong>, que varían según el nivel de filtrado elegido:</p>
 <ul>
-  <li><a class="enlace" href="https://cleanbrowsing.org/privacy" rel="noopener noreferrer" target="_blank">CleanBrowsing — su política de privacidad</a></li>
-  <li><a class="enlace" href="https://adguard.com/en/privacy.html" rel="noopener noreferrer" target="_blank">AdGuard — su política de privacidad</a></li>
-  <li><a class="enlace" href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare — su política de privacidad</a></li>
+  <li><strong>CleanBrowsing</strong> (Familia, Seguridad y Adultos) — <a class="enlace" href="https://cleanbrowsing.org/privacy" rel="noopener noreferrer" target="_blank">su política de privacidad</a></li>
+  <li><strong>Cloudflare for Families</strong> (1.1.1.2 y 1.1.1.3) — <a class="enlace" href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">su política de privacidad</a></li>
+  <li><strong>AdGuard DNS</strong> (familia y adultos) — <a class="enlace" href="https://adguard-dns.io/en/privacy.html" rel="noopener noreferrer" target="_blank">su política de privacidad</a></li>
 </ul>
 <p><strong>Qué ve cada proveedor:</strong> la dirección que el teléfono intenta consultar y la
 dirección IP del dispositivo. Es exactamente lo que ve cualquier proveedor de DNS, incluido el
-de la operadora. El intercambio con el proveedor va cifrado mediante <strong>DNS sobre TLS
-(puerto 853)</strong>, de modo que el contenido de la conexión viaja cifrado, pero el proveedor
+de la operadora. Las consultas reales se envían cifradas mediante <strong>DNS sobre TLS (DoT,
+TLS, puerto 853)</strong>, de modo que el contenido de la consulta viaja cifrado, pero el proveedor
 sigue viendo qué se le pregunta.</p>
-<p><strong>Este tráfico no pasa por el desarrollador</strong> ni por ningún servidor suyo.</p>
+<p><strong>Antes de levantar el túnel, la aplicación resuelve el nombre de su resolutor</strong>
+(por ejemplo, <code>family-filter-dns.cleanbrowsing.org</code>,
+<code>family.cloudflare-dns.com</code> o <code>family.adguard-dns.com</code>) mediante el DNS del
+sistema del propio teléfono, que suele ser el de la red o la operadora. Esa consulta previa puede
+viajar <strong>sin cifrar (UDP/53)</strong> y es visible para ese servidor DNS junto con la
+dirección IP de origen, como cualquier consulta de Internet. <strong>Lleva solo el nombre del
+resolutor</strong>, un identificador aleatorio de transacción y el tipo y la clase de consulta;
+<strong>nunca el historial del usuario</strong> ni los sitios que se consultan. Después de esa
+resolución, las consultas DNS reales van por DoT cifrado (puerto 853).</p>
+<p><strong>Retención en los proveedores:</strong> sus políticas y sus registros se rigen por ellos;
+la aplicación no tiene un contrato de encargo de tratamiento con estos proveedores públicos y el
+desarrollador no controla ni puede borrar lo que conserven. La retención varía según el proveedor
+y la categoría de dato (registros técnicos, bases de dominios anonimizadas y datos agregados), y
+no hay un plazo único: a título orientativo, AdGuard declara 24 horas para su base anónima de
+dominios solicitados; Cloudflare, hasta 25 horas para los registros del resolutor público y
+conserva datos agregados; y CleanBrowsing puede conservar datos anonimizados de consultas
+indefinidamente. La fuente es la política enlazada de cada uno.</p>
+<p><strong>Este tráfico no pasa por el desarrollador</strong> ni por ningún servidor suyo, y el
+desarrollador no recibe esas consultas.</p>
 <p>Si alguno de estos proveedores deja de estar disponible, la aplicación puede usar otro de la
 misma lista. <strong>La lista de proveedores puede cambiar</strong>; si cambia, esta política se
 actualizará en esta misma dirección con su nueva fecha de vigencia.</p>
@@ -354,11 +375,16 @@ no se ha podido comprobar en teléfonos reales, así que no se promete un result
   si la aplicación no se abre, los registros más antiguos pueden permanecer en el teléfono más
   allá de esos límites hasta la siguiente apertura.</li>
 </ul>
+<p><strong>Lo que queda fuera del teléfono no depende del desarrollador.</strong> Los registros que
+los proveedores de DNS puedan conservar se rigen por su política (apartado 3) y el desarrollador no
+puede borrarlos. Escribir al correo de contacto sirve para preguntar u obtener orientación, pero
+<strong>no</strong> permite borrar esos registros: el desarrollador no tiene acceso a ellos.</p>
 
 <h2>9. Menores y público</h2>
-<p>La aplicación <strong>la instala y configura un adulto</strong> y no está dirigida a niños como
-público. No tiene cuentas infantiles, ni mensajería, ni funciones sociales, y no pide el nombre ni
-ningún dato personal del menor.</p>
+<p>La aplicación <strong>la instala y configura un adulto (el tutor)</strong> para el dispositivo de
+un niño. <strong>No está dirigida a niños</strong>: el público objetivo declarado en Google Play es
+<strong>18+</strong> (personas adultas). No tiene cuentas infantiles, ni mensajería, ni funciones
+sociales, y no pide el nombre ni ningún dato personal del menor.</p>
 <p>Aun así, el teléfono supervisado puede ser usado por una persona menor de edad, y en ese caso
 algo sale del dispositivo y le corresponde: la dirección consultada y la dirección IP, que ve el
 proveedor de DNS externo del <strong>apartado 3</strong>. La aplicación no puede evitarlo: es
@@ -423,14 +449,37 @@ y se guarda en el buzón de correo como cualquier otro correo recibido.</p>
 <p>Sobre los datos que ve el <strong>proveedor de DNS</strong> a través de las consultas, la
 información está en la <a href="#proveedores">política de privacidad de ese proveedor</a>, que es
 la única que puede explicar ese tratamiento. No hay forma de pedir al desarrollador que acceda a
-esos datos, porque nunca los recibe.</p>
+esos datos ni que los borre, porque nunca los recibe ni los conserva.</p>
 <p>Puedes ejercer sobre los datos guardados en el teléfono borrando la propia aplicación, que
 elimina todo lo que contiene. Puedes cambiar el nombre del dispositivo, el nivel de filtrado y el
 PIN cuando quieras desde la aplicación.</p>
 
-<h2>13. Esta web</h2>
+<h2>13. Google Play y Seguridad de los datos</h2>
+<p>La ficha de la aplicación en Google Play incluye una declaración de <strong>Seguridad de los
+datos</strong> (Data Safety) que resume lo siguiente:</p>
+<ul>
+  <li><strong>Datos recogidos y compartidos:</strong> «historial de navegación web», que en esta
+  aplicación son las consultas de nombres de dominio (DNS) descritas en el apartado 3. La aplicación
+  las envía a los proveedores de DNS; el desarrollador no las recibe ni las guarda.</li>
+  <li><strong>No es un tratamiento temporal (no efímero):</strong> la aplicación no guarda el
+  historial, pero los proveedores de DNS pueden conservar registros según su propia política
+  (apartado 3).</li>
+  <li><strong>Obligatorio y necesario para la funcionalidad esencial:</strong> sin resolver las
+  consultas DNS no hay filtrado.</li>
+  <li><strong>Cifrado en tránsito:</strong> las consultas DNS se envían cifradas mediante DoT (TLS,
+  puerto 853). La resolución previa del nombre del resolutor puede viajar sin cifrar (UDP/53) y
+  solo contiene ese nombre, como se explica en el apartado 3.</li>
+  <li><strong>Sin cuentas ni inicio de sesión</strong>, y sin anuncios.</li>
+  <li><strong>Sin forma de solicitar el borrado al desarrollador:</strong> no tiene esos datos ni
+  servidores propios. Desinstalar la aplicación borra lo que se guarda en el teléfono (apartado 8);
+  los registros de los proveedores de DNS quedan fuera de su control.</li>
+  <li><strong>Aplicación de pago:</strong> se vende en Google Play por 7.970 CLP en Chile (el precio
+  final es el que muestra la tienda). No tiene compras dentro de la aplicación.</li>
+</ul>
+
+<h2>14. Esta web</h2>
 <p>La aplicación no tiene servidor, pero <strong>esta página web está alojada por GitHub</strong>, y
-conviene no confundir ambas cosas: los apartados del 2 al 11 describen la aplicación.</p>
+conviene no confundir ambas cosas: los apartados del 2 al 13 describen la aplicación.</p>
 <p>Esta web es un conjunto de archivos estáticos. <strong>No usa cookies, ni analítica, ni
 publicidad, ni fuentes de letra externas, ni scripts de terceros</strong>, y la página no registra
 ni envía datos de quien la visita. Los enlaces a páginas de terceros son enlaces normales: al
@@ -439,7 +488,7 @@ seguirlos se sale de esta web y no se carga nada desde ella.</p>
 declaración de privacidad, que es pública y ajena a esta aplicación:</p>
 <p><a class="enlace" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">Declaración de privacidad de GitHub</a></p>
 
-<h2>14. Cambios en esta política</h2>
+<h2>15. Cambios en esta política</h2>
 <p>Si esta política cambia, se publicará <strong>en esta misma dirección</strong> con su nueva
 fecha de vigencia. El responsable indicado en el apartado 1 la mantiene y responde de ella a
 través del correo indicado.</p>
@@ -450,7 +499,7 @@ través del correo indicado.</p>
 
 <div class="ficha">
 <p><strong>Effective from:</strong> 16 October 2026</p>
-<p><strong>Updated:</strong> 25 October 2026 — the optional accessibility service ("Settings guard") is now declared.</p>
+<p><strong>Last updated:</strong> 2026-12-20 — adds the prior resolution of the resolver hostname (DNS bootstrap), the DNS providers' retention, the 18+ target audience and the Google Play Data Safety declaration.</p>
 <p><strong>Controller:</strong> scojiro_dev (independent developer)</p>
 <p><strong>Privacy contact:</strong> <a href="mailto:scojiro+cleanphone@gmail.com">scojiro+cleanphone@gmail.com</a></p>
 </div>
@@ -479,26 +528,47 @@ own, no accounts, no analytics, no advertising and no third-party crash reportin
 <p><strong>Domain name lookups (DNS) do leave the phone.</strong> In order to filter content, the app
 has to ask a DNS server which address matches each name the phone looks up. Those lookups go to
 external filtering companies, described in <strong>section 3</strong>.</p>
-<p><strong>There is no lookup history.</strong> The app <strong>does not store which pages were
-opened</strong> and does not log anyone's activity. It only records how the protection itself is
-working: how many blocks there were and why, with no lookup content.</p>
-<p><strong>There is no other internet connection.</strong> The app does not connect to any service of
-its own or anyone else's to send information.</p>
+<p><strong>The app does not store lookup history.</strong> It <strong>does not keep which pages
+were opened</strong> and does not log anyone's activity. It only records how the protection itself
+is working: how many blocks there were and why, with no lookup content. Lookups do leave the phone
+towards the DNS provider in section 3; that is why Google Play declares them as "web browsing
+history" collected and shared (section 13).</p>
+<p><strong>There is no other internet connection for analytics, advertising or
+telemetry.</strong> Apart from the DNS lookups described in section 3 —including the prior
+resolution of the provider's hostname— the app does not connect to any service of its own or
+anyone else's to send information.</p>
 
 <h2 id="dns-providers">3. DNS providers</h2>
 <p>The app has no DNS server of its own. It queries <strong>public filtering DNS providers</strong>,
-which vary depending on the filter level chosen. The providers that may be used are:</p>
+which vary depending on the filter level chosen:</p>
 <ul>
-  <li><a class="enlace" href="https://cleanbrowsing.org/privacy" rel="noopener noreferrer" target="_blank">CleanBrowsing — its privacy policy</a></li>
-  <li><a class="enlace" href="https://adguard.com/en/privacy.html" rel="noopener noreferrer" target="_blank">AdGuard — its privacy policy</a></li>
-  <li><a class="enlace" href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare — its privacy policy</a></li>
+  <li><strong>CleanBrowsing</strong> (Family, Security and Adult) — <a class="enlace" href="https://cleanbrowsing.org/privacy" rel="noopener noreferrer" target="_blank">its privacy policy</a></li>
+  <li><strong>Cloudflare for Families</strong> (1.1.1.2 and 1.1.1.3) — <a class="enlace" href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">its privacy policy</a></li>
+  <li><strong>AdGuard DNS</strong> (family and adult) — <a class="enlace" href="https://adguard-dns.io/en/privacy.html" rel="noopener noreferrer" target="_blank">its privacy policy</a></li>
 </ul>
 <p><strong>What each provider sees:</strong> the address the phone is trying to look up and the
 device's IP address. That is exactly what any DNS provider sees, including your internet
-provider's. The exchange with the provider is encrypted using <strong>DNS-over-TLS (port
-853)</strong>, so the content of the connection travels encrypted, but the provider still sees
-what it is being asked.</p>
-<p><strong>This traffic does not pass through the developer</strong> or any server of theirs.</p>
+provider's. The actual lookups are sent encrypted using <strong>DNS-over-TLS (DoT, TLS, port
+853)</strong>, so the content of the lookup travels encrypted, but the provider still sees what it
+is being asked.</p>
+<p><strong>Before bringing up the tunnel, the app resolves its resolver's hostname</strong> (for
+example <code>family-filter-dns.cleanbrowsing.org</code>,
+<code>family.cloudflare-dns.com</code> or <code>family.adguard-dns.com</code>) through the phone's
+own system DNS, which is usually the network's or the carrier's. That prior lookup may travel
+<strong>unencrypted (UDP/53)</strong> and is visible to that DNS server together with the source IP
+address, as with any internet lookup. <strong>It carries only the resolver's name</strong>, a
+random transaction identifier and the query type and class; <strong>never the user's history</strong>
+or the sites being looked up. After that resolution, the actual DNS lookups travel over encrypted
+DoT (port 853).</p>
+<p><strong>Retention at the providers:</strong> their policies and their logs are governed by them;
+the app has no data-processing agreement with these public providers and the developer does not
+control or delete what they keep. Retention varies by provider and by data category (technical
+logs, anonymised domain databases and aggregated data), and there is no single timeframe: as a
+guide, AdGuard states 24 hours for its anonymised database of requested domains; Cloudflare, up to
+25 hours for public resolver logs, and retains aggregated data; and CleanBrowsing may retain
+anonymised query data indefinitely. The source is each provider's linked policy.</p>
+<p><strong>This traffic does not pass through the developer</strong> or any server of theirs, and
+the developer does not receive those lookups.</p>
 <p>If one of these providers becomes unavailable, the app may use another from the same list.
 <strong>The list of providers may change</strong>; if it does, this policy will be updated at this
 same address with its new effective date.</p>
@@ -707,11 +777,16 @@ not be checked on real phones, so no specific outcome is promised.</p>
   not opened, the oldest records may stay on the phone beyond those limits until the next time it
   is opened.</li>
 </ul>
+<p><strong>What is outside the phone is not under the developer's control.</strong> Records that DNS
+providers may retain are governed by their policies (section 3) and the developer cannot delete
+them. Writing to the contact address is useful for questions or guidance, but it does
+<strong>not</strong> delete those records: the developer has no access to them.</p>
 
 <h2>9. Children and audience</h2>
-<p>The app <strong>is installed and set up by an adult</strong> and is not aimed at children as an
-audience. It has no child accounts, no messaging and no social features, and it does not ask for
-the child's name or any personal detail.</p>
+<p>The app <strong>is installed and set up by an adult (the guardian)</strong> for a child's device.
+<strong>It is not aimed at children</strong>: the target audience declared on Google Play is
+<strong>18+</strong> (adults). It has no child accounts, no messaging and no social features, and it
+does not ask for the child's name or any personal detail.</p>
 <p>Even so, the supervised phone may be used by a minor, and in that case something does leave the
 device and relates to that person: the domain looked up and the device's IP address, seen by the
 external DNS provider described in <strong>section 3</strong>. The app cannot prevent this: it is
@@ -774,15 +849,37 @@ the device's operating system.</p>
 and is kept in the mailbox like any other email received.</p>
 <p>For the data that the <strong>DNS provider</strong> sees through lookups, the information is in
 <a href="#dns-providers">that provider's privacy policy</a>, which is the only place that can explain
-how it is handled. There is no way to ask the developer to access that data, because it never
-receives it.</p>
+how it is handled. There is no way to ask the developer to access that data or to delete it,
+because the developer never receives or keeps it.</p>
 <p>You can act on the data stored on the phone by deleting the app itself, which removes
 everything it holds. You can change the device name, the filter level and the PIN whenever you want,
 from within the app.</p>
 
-<h2>13. This website</h2>
+<h2>13. Google Play and Data Safety</h2>
+<p>The app's Google Play listing includes a <strong>Data Safety</strong> declaration summarising the
+following:</p>
+<ul>
+  <li><strong>Data collected and shared:</strong> "web browsing history", which in this app means
+  the domain name lookups (DNS) described in section 3. The app sends them to the DNS providers;
+  the developer does not receive or store them.</li>
+  <li><strong>Not processed ephemerally:</strong> the app does not store the history, but the DNS
+  providers may retain logs under their own policies (section 3).</li>
+  <li><strong>Required and necessary for the app's essential functionality:</strong> without
+  resolving DNS lookups there is no filtering.</li>
+  <li><strong>Encrypted in transit:</strong> DNS lookups are sent encrypted using DoT (TLS, port
+  853). The prior resolution of the resolver's hostname may travel unencrypted (UDP/53) and carries
+  only that name, as explained in section 3.</li>
+  <li><strong>No accounts or sign-in</strong>, and no ads.</li>
+  <li><strong>No way to request deletion from the developer:</strong> the developer has no such data
+  and no servers of their own. Uninstalling the app deletes what is stored on the phone
+  (section 8); DNS providers' records remain outside the developer's control.</li>
+  <li><strong>Paid app:</strong> sold on Google Play for 7,970 CLP in Chile (the final price is the
+  one shown in the store). It has no in-app purchases.</li>
+</ul>
+
+<h2>14. This website</h2>
 <p>The app has no server, but <strong>this web page is hosted by GitHub</strong>, and the two should
-not be confused: sections 2 to 11 describe the app.</p>
+not be confused: sections 2 to 13 describe the app.</p>
 <p>This site is made of static files. It <strong>uses no cookies, analytics, advertising, external
 fonts or third-party scripts</strong>, and the page does not record or send visitor data. Links to
 third-party pages are ordinary links: following them takes you off this site, and nothing is loaded
@@ -791,7 +888,7 @@ from here.</p>
 is public and unrelated to this app:</p>
 <p><a class="enlace" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub privacy statement</a></p>
 
-<h2>14. Changes to this policy</h2>
+<h2>15. Changes to this policy</h2>
 <p>If this policy changes, it will be published <strong>at this same address</strong> with its new
 effective date. The controller named in section 1 maintains it and answers questions about it at
 the email address given.</p>
