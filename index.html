@@ -160,7 +160,7 @@ a{color:var(--enlace)}
 .modo-nota a{color:var(--acento)}
 
 /* Capturas */
-.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.1rem}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.1rem}
 .seccion-capturas{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:radial-gradient(45rem 24rem at 15% 0%,rgba(120,226,216,.22),transparent 60%),radial-gradient(40rem 22rem at 100% 100%,rgba(23,128,196,.35),transparent 60%),linear-gradient(150deg,#041f38 0%,#06496f 55%,#07636f 100%);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
 .seccion-capturas .kicker{color:#8fe5df}
 .seccion-capturas .seccion-cabecera h2{color:#fff}
@@ -170,7 +170,7 @@ a{color:var(--enlace)}
 .captura{margin:0;display:flex;flex-direction:column;align-items:center;gap:.9rem}
 .movil{padding:8px;border-radius:30px;background:linear-gradient(160deg,#1b3145,#050c13);border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 40px -18px rgba(1,10,18,.55),inset 0 0 0 1px rgba(0,0,0,.5)}
 .captura .movil{width:min(206px,60vw);box-shadow:0 30px 60px -22px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12)}
-.captura .movil img{aspect-ratio:1080/2340;object-fit:cover;object-position:top center}
+.captura .movil img{aspect-ratio:720/1600;object-fit:cover;object-position:top center}
 .movil img{display:block;width:100%;height:auto;border-radius:22px}
 .captura figcaption{color:#d3e6f3;font-size:.86rem;text-align:center}
 .banner{margin:2rem 0 0;border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);background:var(--superficie)}
@@ -241,6 +241,8 @@ th{background:var(--fondo-alt);font-size:.78rem;letter-spacing:.05em;text-transf
 .en-intro{max-width:820px;margin:0 auto 1.3rem}
 .en-intro h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .en-intro-enlaces{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1rem 0 0;font-size:.94rem;font-weight:650}
+.en-funciones{max-width:820px;margin:0 auto 1.6rem}
+.en-funciones .rejilla{grid-template-columns:minmax(0,26rem)}
 .boton-primario{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;border-radius:999px;background:linear-gradient(135deg,#0a5f9e,#0b7a85);color:#fff;font-weight:700;font-size:.93rem;text-decoration:none}
 .boton-primario:hover{filter:brightness(1.08)}
 .volver{margin:1.35rem 0 0;text-align:center;font-size:.88rem}
@@ -379,6 +381,11 @@ th{background:var(--fondo-alt);font-size:.78rem;letter-spacing:.05em;text-transf
         <p>Solo con el PIN se abre la app y se cambian sus ajustes. Nunca se guarda en claro: queda una huella criptográfica con una clave única de cada instalación.</p>
       </article>
       <article class="tarjeta">
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="14.5" y="14" width="6" height="5.5" rx="1.4"/><path d="M16 14v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span>
+        <h3>Bloqueo de aplicaciones</h3>
+        <p>Elige qué apps piden PIN al abrirse; usa el PIN del tutor o crea un PIN solo para apps.</p>
+      </article>
+      <article class="tarjeta">
         <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
         <h3>Tres modos de filtro</h3>
         <p>Familia, Adultos y Seguridad. El nivel se elige en la app y se puede cambiar cuando quieras con el PIN.</p>
@@ -438,16 +445,20 @@ th{background:var(--fondo-alt);font-size:.78rem;letter-spacing:.05em;text-transf
     <div class="seccion-cabecera">
       <p class="kicker">Capturas</p>
       <h2 id="titulo-capturas">Así se ve la app</h2>
-      <p class="entradilla">La primera pantalla de la configuración inicial en dos teléfonos distintos: la app pide un nombre para identificar el dispositivo. Ese nombre se queda en el teléfono.</p>
+      <p class="entradilla">Pantallas de la versión actual: la pantalla principal con el filtro activo, la configuración de «Bloqueo de aplicaciones» y una app bloqueada que pide el PIN del tutor.</p>
     </div>
     <div class="galeria">
       <figure class="captura">
-        <div class="movil"><img src="assets/captura-configuracion-samsung.png" width="1080" height="2340" alt="Captura de Cleanphone Guardian en un Samsung: pantalla «Configuración inicial», parte 1 de 2, paso 1 de 4, nombre del dispositivo."></div>
-        <figcaption>Configuración inicial · Samsung</figcaption>
+        <div class="movil"><img src="assets/01-home.png" width="720" height="1600" alt="Captura de Cleanphone Guardian en un Motorola: pantalla principal con el estado «Filtro DNS activo», modo Familia y la protección contra desinstalación activa (2 de 2 capas); incluye el aviso «Protección restaurada» y los botones «Cambiar PIN», «Bloqueo de aplicaciones» y «Cambiar modo»."></div>
+        <figcaption>Pantalla principal</figcaption>
       </figure>
       <figure class="captura">
-        <div class="movil"><img src="assets/captura-configuracion-motorola.png" width="720" height="1600" alt="Captura de Cleanphone Guardian en un Motorola: pantalla «Configuración inicial», parte 1 de 2, paso 1 de 4, nombre del dispositivo."></div>
-        <figcaption>Configuración inicial · Motorola</figcaption>
+        <div class="movil"><img src="assets/02-bloqueo-apps.png" width="720" height="1600" alt="Captura de Cleanphone Guardian: pantalla «Bloqueo de aplicaciones» con las opciones «Usar el PIN del tutor» y «Usar un PIN solo para apps», el buscador «Buscar apps» y la lista de apps con interruptores para elegir cuáles piden PIN."></div>
+        <figcaption>Bloqueo de aplicaciones</figcaption>
+      </figure>
+      <figure class="captura">
+        <div class="movil"><img src="assets/03-app-bloqueada.png" width="720" height="1600" alt="Captura de Cleanphone Guardian: pantalla de bloqueo de YouTube que pide el PIN del tutor para abrir la app durante 5 minutos, con teclado numérico y botón «Abrir»."></div>
+        <figcaption>App bloqueada · Pide el PIN</figcaption>
       </figure>
     </div>
     <figure class="banner">
@@ -979,6 +990,16 @@ través del correo indicado.</p>
         <h2>Parental protection with a DNS filter</h2>
         <p class="entradilla">Cleanphone Guardian is a parental-control app for Android: a PIN-protected DNS filter with three modes (Family, Adults, Security), no accounts, no ads and no servers of its own. The full privacy policy is below in English; the Spanish version is above.</p>
         <p class="en-intro-enlaces"><a class="boton-primario" href="#politica-en">Go to the English policy</a> <a href="#politica-es" hreflang="es" lang="es">Ver la política en español</a></p>
+      </div>
+      <div class="en-funciones no-imprimir" lang="en">
+        <p class="kicker">What it does</p>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="14.5" y="14" width="6" height="5.5" rx="1.4"/><path d="M16 14v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span>
+            <h3>App blocking</h3>
+            <p>Choose which apps ask for a PIN when opened; use the tutor PIN or set an app-only PIN.</p>
+          </article>
+        </div>
       </div>
 <div id="politica-en" class="politica" lang="en">
 <header class="politica-cabecera">
