@@ -383,7 +383,7 @@ th{background:var(--fondo-alt);font-size:.78rem;letter-spacing:.05em;text-transf
       <article class="tarjeta">
         <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="14.5" y="14" width="6" height="5.5" rx="1.4"/><path d="M16 14v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span>
         <h3>Bloqueo de aplicaciones</h3>
-        <p>Elige qué apps piden PIN al abrirse; usa el PIN del tutor o crea un PIN solo para apps. La duración del pase es configurable: tiempo limitado con pasos de 5 minutos (5–120), hasta cerrar la app o hasta reiniciar (por defecto).</p>
+        <p>Elige qué apps piden PIN al abrirse; usa el PIN del tutor o crea un PIN solo para apps. La duración del pase es configurable: «Tiempo limitado» (desplegable de 15 en 15 minutos, de 15 a 120, por defecto 15), «Mientras la app está abierta» o «Hasta apagar o reiniciar».</p>
       </article>
       <article class="tarjeta">
         <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
@@ -457,7 +457,7 @@ th{background:var(--fondo-alt);font-size:.78rem;letter-spacing:.05em;text-transf
         <figcaption>Bloqueo de aplicaciones</figcaption>
       </figure>
       <figure class="captura">
-        <div class="movil"><img src="assets/04-duracion-pase.png" width="720" height="1600" alt="Captura de Cleanphone Guardian: pantalla «Bloqueo de aplicaciones» con la tarjeta «Duración del pase» y las opciones «Tiempo limitado», «Hasta cerrar la app» y «Hasta reiniciar»; «Tiempo limitado» está seleccionada y el selector muestra «15 min» entre los botones «−» y «+», con el texto «De 5 a 120 minutos, en pasos de 5»."></div>
+        <div class="movil"><img src="assets/04-duracion-pase.png" width="720" height="1600" alt="Captura de Cleanphone Guardian: pantalla «Bloqueo de aplicaciones» con la tarjeta «Duración del pase» y las opciones «Tiempo limitado», «Mientras la app está abierta» y «Hasta apagar o reiniciar»; «Tiempo limitado» seleccionada, desplegable abierto con 15–120 en pasos de 15."></div>
         <figcaption>Duración del pase</figcaption>
       </figure>
       <figure class="captura">
@@ -580,7 +580,7 @@ th{background:var(--fondo-alt);font-size:.78rem;letter-spacing:.05em;text-transf
 <h2>Política de privacidad de Cleanphone Guardian</h2>
 <div class="ficha">
 <p><strong>Vigente desde:</strong> 16 de octubre de 2026</p>
-<p><strong>Actualizado:</strong> 2026-12-20 — se añaden la resolución previa del nombre del resolutor (bootstrap DNS), la retención de los proveedores de DNS, el público objetivo 18+ y la declaración de Seguridad de los datos de Google Play.</p>
+<p><strong>Actualizado:</strong> 2026-12-21 — la aplicación intenta primero las IPs fijas de sus resolutores (DoT con SNI) y solo si fallan resuelve el nombre por el DNS del sistema (bootstrap DNS); se mantienen la retención de los proveedores de DNS, el público objetivo 18+ y la declaración de Seguridad de los datos de Google Play.</p>
 <p><strong>Responsable:</strong> scojiro_dev (desarrollador independiente)</p>
 <p><strong>Contacto de privacidad:</strong> <a href="mailto:scojiro+cleanphone@gmail.com">scojiro+cleanphone@gmail.com</a></p>
 </div>
@@ -618,9 +618,9 @@ la propia protección: cuántos bloqueos hubo y por qué motivo, sin el contenid
 Las consultas sí salen del teléfono hacia el proveedor de DNS del apartado 3; por eso Google Play
 las declara como «historial de navegación web» recogido y compartido (apartado 13).</p>
 <p><strong>No hay ninguna otra conexión a Internet con fines de analítica, publicidad o
-telemetría.</strong> Además de las consultas DNS descritas en el apartado 3 —incluida la
-resolución previa del nombre del proveedor—, la aplicación no se conecta a ningún servicio propio
-ni de terceros para enviar información.</p>
+telemetría.</strong> Además de las consultas DNS descritas en el apartado 3 —incluida, solo si
+fallan las IPs fijas, la resolución de respaldo del nombre del proveedor—, la aplicación no se
+conecta a ningún servicio propio ni de terceros para enviar información.</p>
 </section>
 <section class="apartado" id="es-3" aria-labelledby="proveedores">
 <h3 id="proveedores">3. Proveedores de DNS</h3>
@@ -636,15 +636,18 @@ dirección IP del dispositivo. Es exactamente lo que ve cualquier proveedor de D
 de la operadora. Las consultas reales se envían cifradas mediante <strong>DNS sobre TLS (DoT,
 TLS, puerto 853)</strong>, de modo que el contenido de la consulta viaja cifrado, pero el proveedor
 sigue viendo qué se le pregunta.</p>
-<p><strong>Antes de levantar el túnel, la aplicación resuelve el nombre de su resolutor</strong>
-(por ejemplo, <code>family-filter-dns.cleanbrowsing.org</code>,
-<code>family.cloudflare-dns.com</code> o <code>family.adguard-dns.com</code>) mediante el DNS del
-sistema del propio teléfono, que suele ser el de la red o la operadora. Esa consulta previa puede
-viajar <strong>sin cifrar (UDP/53)</strong> y es visible para ese servidor DNS junto con la
-dirección IP de origen, como cualquier consulta de Internet. <strong>Lleva solo el nombre del
+<p><strong>Para conectar con su resolutor</strong> (por ejemplo,
+<code>family-filter-dns.cleanbrowsing.org</code>,
+<code>family.cloudflare-dns.com</code> o <code>family.adguard-dns.com</code>) <strong>la aplicación
+intenta primero las IPs fijas de ese resolutor</strong> mediante DoT con TLS y SNI, validando el
+certificado contra el nombre oficial. <strong>Solo si esas IPs fijas fallan</strong>, resuelve el
+nombre del resolutor mediante el DNS del sistema del propio teléfono, que suele ser el de la red
+o la operadora. Esa consulta de respaldo puede viajar
+<strong>sin cifrar (UDP/53)</strong> y es visible para ese servidor DNS junto con la dirección IP
+de origen, como cualquier consulta de Internet. <strong>Lleva solo el nombre del
 resolutor</strong>, un identificador aleatorio de transacción y el tipo y la clase de consulta;
-<strong>nunca el historial del usuario</strong> ni los sitios que se consultan. Después de esa
-resolución, las consultas DNS reales van por DoT cifrado (puerto 853).</p>
+<strong>nunca el historial del usuario</strong> ni los sitios que se consultan. Una vez
+conectado, las consultas DNS reales van por DoT cifrado (puerto 853).</p>
 <p><strong>Retención en los proveedores:</strong> sus políticas y sus registros se rigen por ellos;
 la aplicación no tiene un contrato de encargo de tratamiento con estos proveedores públicos y el
 desarrollador no controla ni puede borrar lo que conserven. La retención varía según el proveedor
@@ -957,8 +960,8 @@ datos</strong> (Data Safety) que resume lo siguiente:</p>
 <li><strong>Obligatorio y necesario para la funcionalidad esencial:</strong> sin resolver las
   consultas DNS no hay filtrado.</li>
 <li><strong>Cifrado en tránsito:</strong> las consultas DNS se envían cifradas mediante DoT (TLS,
-  puerto 853). La resolución previa del nombre del resolutor puede viajar sin cifrar (UDP/53) y
-  solo contiene ese nombre, como se explica en el apartado 3.</li>
+  puerto 853). La resolución de respaldo del nombre del resolutor (solo si fallan sus IPs fijas)
+  puede viajar sin cifrar (UDP/53) y solo contiene ese nombre, como se explica en el apartado 3.</li>
 <li><strong>Sin cuentas ni inicio de sesión</strong>, y sin anuncios.</li>
 <li><strong>Sin forma de solicitar el borrado al desarrollador:</strong> no tiene esos datos ni
   servidores propios. Desinstalar la aplicación borra lo que se guarda en el teléfono (apartado 8);
@@ -1001,7 +1004,7 @@ través del correo indicado.</p>
           <article class="tarjeta">
             <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="14.5" y="14" width="6" height="5.5" rx="1.4"/><path d="M16 14v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span>
             <h3>App blocking</h3>
-            <p>Choose which apps ask for a PIN when opened; use the tutor PIN or set an app-only PIN. The pass duration is configurable: a limited time in 5-minute steps (5–120), until the app is closed, or until reboot (default).</p>
+            <p>Choose which apps ask for a PIN when opened; use the tutor PIN or set an app-only PIN. The pass duration is configurable: “Limited time” (15-minute steps, 15–120, default 15), “While the app is in the foreground” or “Until you turn off or restart”.</p>
           </article>
         </div>
       </div>
@@ -1010,7 +1013,7 @@ través del correo indicado.</p>
 <h2 lang="en">Cleanphone Guardian — Privacy policy</h2>
 <div class="ficha">
 <p><strong>Effective from:</strong> 16 October 2026</p>
-<p><strong>Last updated:</strong> 2026-12-20 — adds the prior resolution of the resolver hostname (DNS bootstrap), the DNS providers' retention, the 18+ target audience and the Google Play Data Safety declaration.</p>
+<p><strong>Last updated:</strong> 2026-12-21 — the app first tries its resolvers' fixed IPs (DoT with SNI) and only if those fail does it resolve the hostname through the system DNS (DNS bootstrap); the DNS providers' retention, the 18+ target audience and the Google Play Data Safety declaration are unchanged.</p>
 <p><strong>Controller:</strong> scojiro_dev (independent developer)</p>
 <p><strong>Privacy contact:</strong> <a href="mailto:scojiro+cleanphone@gmail.com">scojiro+cleanphone@gmail.com</a></p>
 </div>
@@ -1046,9 +1049,9 @@ is working: how many blocks there were and why, with no lookup content. Lookups 
 towards the DNS provider in section 3; that is why Google Play declares them as "web browsing
 history" collected and shared (section 13).</p>
 <p><strong>There is no other internet connection for analytics, advertising or
-telemetry.</strong> Apart from the DNS lookups described in section 3 —including the prior
-resolution of the provider's hostname— the app does not connect to any service of its own or
-anyone else's to send information.</p>
+telemetry.</strong> Apart from the DNS lookups described in section 3 —including, only if the
+fixed IPs fail, the fallback resolution of the provider's hostname— the app does not connect to
+any service of its own or anyone else's to send information.</p>
 </section>
 <section class="apartado" id="en-3" aria-labelledby="dns-providers">
 <h3 id="dns-providers">3. DNS providers</h3>
@@ -1064,15 +1067,18 @@ device's IP address. That is exactly what any DNS provider sees, including your 
 provider's. The actual lookups are sent encrypted using <strong>DNS-over-TLS (DoT, TLS, port
 853)</strong>, so the content of the lookup travels encrypted, but the provider still sees what it
 is being asked.</p>
-<p><strong>Before bringing up the tunnel, the app resolves its resolver's hostname</strong> (for
-example <code>family-filter-dns.cleanbrowsing.org</code>,
-<code>family.cloudflare-dns.com</code> or <code>family.adguard-dns.com</code>) through the phone's
-own system DNS, which is usually the network's or the carrier's. That prior lookup may travel
-<strong>unencrypted (UDP/53)</strong> and is visible to that DNS server together with the source IP
-address, as with any internet lookup. <strong>It carries only the resolver's name</strong>, a
+<p><strong>To connect to its resolver</strong> (for example
+<code>family-filter-dns.cleanbrowsing.org</code>,
+<code>family.cloudflare-dns.com</code> or <code>family.adguard-dns.com</code>) <strong>the app first
+tries that resolver's fixed IPs</strong> over DoT with TLS and SNI, validating the certificate
+against the official hostname. <strong>Only if those fixed IPs fail</strong> does it resolve the
+resolver's hostname through the phone's own system DNS, which is usually the network's or the
+carrier's. That fallback lookup may travel
+<strong>unencrypted (UDP/53)</strong> and is visible to that DNS server together with the source
+IP address, as with any internet lookup. <strong>It carries only the resolver's name</strong>, a
 random transaction identifier and the query type and class; <strong>never the user's history</strong>
-or the sites being looked up. After that resolution, the actual DNS lookups travel over encrypted
-DoT (port 853).</p>
+or the sites being looked up. Once connected, the actual DNS lookups travel over encrypted DoT
+(port 853).</p>
 <p><strong>Retention at the providers:</strong> their policies and their logs are governed by them;
 the app has no data-processing agreement with these public providers and the developer does not
 control or delete what they keep. Retention varies by provider and by data category (technical
@@ -1377,8 +1383,8 @@ following:</p>
 <li><strong>Required and necessary for the app's essential functionality:</strong> without
   resolving DNS lookups there is no filtering.</li>
 <li><strong>Encrypted in transit:</strong> DNS lookups are sent encrypted using DoT (TLS, port
-  853). The prior resolution of the resolver's hostname may travel unencrypted (UDP/53) and carries
-  only that name, as explained in section 3.</li>
+  853). The fallback resolution of the resolver's hostname (only if its fixed IPs fail) may travel
+  unencrypted (UDP/53) and carries only that name, as explained in section 3.</li>
 <li><strong>No accounts or sign-in</strong>, and no ads.</li>
 <li><strong>No way to request deletion from the developer:</strong> the developer has no such data
   and no servers of their own. Uninstalling the app deletes what is stored on the phone
